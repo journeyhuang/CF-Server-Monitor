@@ -5,6 +5,7 @@ import { currentLang, useTranslation } from '../utils/i18n'
 import { getThreeNetPanelCount } from '../utils/themeOptions'
 import { LATENCY_WINDOW, PING } from '../utils/constants'
 import { formatBillingPrice } from '../utils/server.js'
+import { isPublicIpAvailable } from '../utils/ipDisplay.js'
 
 export const DEFAULT_SERVER_CARD_CONFIG = {
   show_price: true,
@@ -164,8 +165,8 @@ export function useServerCardData(props) {
     .filter(Boolean)
   )
   const tagColorClass = (index) => `tag-color-${index % 6}`
-  const hasPublicIPv4 = computed(() => String(props.server.ip_v4 ?? '').trim() === '1')
-  const hasPublicIPv6 = computed(() => String(props.server.ip_v6 ?? '').trim() === '1')
+  const hasPublicIPv4 = computed(() => isPublicIpAvailable(props.server.ip_v4))
+  const hasPublicIPv6 = computed(() => isPublicIpAvailable(props.server.ip_v6))
 
   const netInSpeed = computed(() => formatBytes(props.server.net_in_speed))
   const netOutSpeed = computed(() => formatBytes(props.server.net_out_speed))

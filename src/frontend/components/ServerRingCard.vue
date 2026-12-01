@@ -80,6 +80,7 @@
     </div>
 
     <div class="server-card-network-panel">
+      <ServerIpDisplay :server="server" variant="ring" />
       <div class="server-card-network-row">
         <span class="server-card-network-label">{{ trans.networkTraffic }}</span>
         <span class="server-card-network-values">
@@ -133,6 +134,7 @@
 
 <script setup>
 import OsIcon from './OsIcon.vue'
+import ServerIpDisplay from './ServerIpDisplay.vue'
 import ServerLatencyPanel from './ServerLatencyPanel.vue'
 import { DEFAULT_SERVER_CARD_CONFIG, useServerCardData } from '../composables/useServerCardData'
 

@@ -48,6 +48,7 @@
         </span>
       </div>
       <div class="sysinfo-grid" id="info-panel">
+        <ServerIpDisplay :server="server" variant="detail" />
         <div class="sysinfo-item">
           <span class="sysinfo-label">⏱ {{ trans.uptime }}</span>
           <span class="sysinfo-value">{{ formatUptime(server.boot_time) }}</span>
@@ -401,6 +402,7 @@ import { useRoute, useRouter } from 'vue-router'
 import TerminalHeader from '../components/TerminalHeader.vue'
 import Footer from '../components/Footer.vue'
 import OsIcon from '../components/OsIcon.vue'
+import ServerIpDisplay from '../components/ServerIpDisplay.vue'
 import LiveConnectionTimeoutModal from '../components/LiveConnectionTimeoutModal.vue'
 import { fetchServerDetail, fetchAllHistory, fetchConfig, formatBytes, createLiveSocket, getFlagRegionCode, isServerOnline, normalizeLiveSocketTimeoutMinutes } from '../utils/api.js'
 import { isAdminLoggedIn } from '../utils/http'

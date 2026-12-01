@@ -76,6 +76,7 @@
           </template>
         </div>
       </div>
+      <ServerIpDisplay :server="server" variant="bar" />
       <div class="stat-row">
         <span class="stat-key">LOAD</span>
         <div class="stat-content">
@@ -120,6 +121,7 @@
 
 <script setup>
 import OsIcon from './OsIcon.vue'
+import ServerIpDisplay from './ServerIpDisplay.vue'
 import ServerLatencyPanel from './ServerLatencyPanel.vue'
 import { DEFAULT_SERVER_CARD_CONFIG, useServerCardData } from '../composables/useServerCardData'
 

@@ -105,8 +105,9 @@ function normalizeMetricTimestamp(value, fallback = Date.now()) {
 }
 
 function toPublicIpReachability(value) {
-  const normalized = String(value ?? '').trim().toLowerCase();
-  return normalized && normalized !== '0' && normalized !== 'false' ? '1' : '0';
+  const normalized = String(value ?? '').trim();
+  const lower = normalized.toLowerCase();
+  return normalized && lower !== '0' && lower !== 'false' ? normalized : '0';
 }
 
 function normalizeConfigSchema(value) {
